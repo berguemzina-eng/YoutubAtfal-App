@@ -1,4 +1,4 @@
-# Taller: ejecuta tools/taller.sh del proyecto privado y deja lo que haga en la rama «taller». A mano, como el otro.
+# Taller: ejecuta tools/taller.sh del proyecto privado y deja lo que haga en la ramas «taller-N». A mano, como el otro.
 name: Taller
 on:
   workflow_dispatch:
@@ -8,7 +8,9 @@ permissions: { contents: write }
 jobs:
   taller:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { parte: [0,1,2,3,4,5,6,7,8,9] } }
+    env: { PARTE: "${{ matrix.parte }}", PARTES: 10 }
     steps:
       - uses: actions/checkout@v4
         with: { repository: berguemzina-eng/YoutubAtfal, ref: "${{ inputs.codigo }}", token: "${{ secrets.ATFAL_READ_KEY }}", persist-credentials: false }
@@ -16,5 +18,5 @@ jobs:
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          cd s && git init -q -b taller && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm taller
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" taller
+          cd s && git init -q -b taller-$PARTE && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm taller
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" taller-$PARTE
