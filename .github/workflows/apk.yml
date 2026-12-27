@@ -6,7 +6,7 @@ on:
     inputs:
       codigo: { description: 'Rama o commit del proyecto privado', required: true, default: main }
       novedades: { description: 'Qué cambia (la app lo enseña)', required: false, default: '' }
-      que: { description: 'publicar, probar o tele', required: true, default: publicar }
+      que: { description: 'publicar, probar, tele o datos', required: true, default: publicar }
 run-name: "${{ inputs.que }}"
 permissions: { contents: write }
 concurrency: { group: "apk-${{ inputs.que }}" }
@@ -37,7 +37,7 @@ jobs:
           git clone -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" pub && cp canales.json pub/ && cd pub && git add canales.json
           git diff --cached --quiet || { git -c user.name=atfal -c user.email=atfal@localhost commit -qm "القنوات" && git push -q; }
       - name: Tele virtual
-        if: inputs.que != 'publicar'
+        if: contains('probar tele', inputs.que)
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -47,7 +47,7 @@ jobs:
             gradle -q testDebugUnitTest assembleRelease --no-daemon -Pnumero=9000 -Prepo=berguemzina-eng/TeleAlDia 2>&1 | grep -E "error:|\^|FAILED|What went|Test.*>" | sed 's/^/::error::/' | head -30 || true
             cp app/build/outputs/apk/release/app-release.apk ../tele.apk && cd .. && cp tools/probar_tele.sh tools/probar.sh
           fi
-      - if: inputs.que != 'publicar'
+      - if: contains('probar tele', inputs.que)
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 29
@@ -57,7 +57,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash tools/probar.sh
-      - if: always() && inputs.que != 'publicar'
+      - if: always() && contains('probar tele', inputs.que)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p s && cd s && git init -q -b pruebas && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm pruebas
