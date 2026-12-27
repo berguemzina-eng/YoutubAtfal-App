@@ -3,6 +3,15 @@
 "canales": {
 "toyor": "طيور الجنة",
 "baby": "طيور بيبي",
+"rawda": "عين روضتي",
+"mansour": "مغامرات منصور",
+"wanees": "ونيس",
+"hadi": "هادي والهدهد",
+"hassan": "عالم حسان",
+"majd": "مجد للأطفال",
+"marah": "مرح كي جي",
+"mubdi": "مبدعون",
+"imam": "الإمام البخاري",
 "baraem": "براعم",
 "jeem": "جيم",
 "zakaria": "تعلم مع زكريا",
@@ -523,16 +532,157 @@
 8,
 12,
 "PL7m4xK_IC4MVMnpmHD-2ZKw8A5gjGhamS"
+],
+[
+"majd",
+"quran",
+"رتل: تلاوات الأطفال",
+7,
+12,
+"PLJk2pKj7DeTs"
+],
+[
+"hadi",
+"din",
+"هادي والهدهد",
+3,
+9,
+"UULFVu5FacwjtXO1M9haBiFFGw"
+],
+[
+"wanees",
+"din",
+"سلسلة ونيس",
+4,
+10,
+"UULFbId7e_Z7C63T8xmeeoyyGg"
+],
+[
+"hassan",
+"anashid",
+"أناشيد عالم حسان",
+3,
+8,
+"PLu7NNEl8HDoGq33WWesafUHJtTh0RJRJN"
+],
+[
+"rawda",
+"anashid",
+"أناشيد الروضة",
+3,
+6,
+"PLo1UpCCK0hesiClzwNpiF6NpTaabc8zL3"
+],
+[
+"rawda",
+"taallum",
+"أرقام الروضة",
+3,
+6,
+"PLo1UpCCK0heuRXC3eL63vPGKyhiAd3uEr"
+],
+[
+"rawda",
+"taallum",
+"أحرف الروضة",
+4,
+7,
+"PLo1UpCCK0hesbXCbawXg40HtJv7hjMpq_"
+],
+[
+"rawda",
+"taallum",
+"تجارب صغيرة",
+5,
+9,
+"PLo1UpCCK0heuBxPsoNH-NTWTo3TTWswux"
+],
+[
+"marah",
+"taallum",
+"تعرف على الحيوانات",
+3,
+9,
+"PL4spEnJEl--PuektL1tPfp_g64fakW3Id"
+],
+[
+"mubdi",
+"taallum",
+"رحلة في جسم الإنسان",
+5,
+12,
+"PLtcnX4DLfL4z-CpO-YevCAdKy-DzhxmBL"
+],
+[
+"majd",
+"taallum",
+"الكنز الأخضر: أسرار النبات",
+7,
+12,
+"PLTSEjmWFEIP8"
+],
+[
+"rawda",
+"hikayat",
+"بارع ولبيبة",
+3,
+7,
+"PLo1UpCCK0hev1dOKJq6e4w3MAWdwi9Zya"
+],
+[
+"rawda",
+"hikayat",
+"قصص الروضة",
+3,
+7,
+"PLo1UpCCK0hevdLUYl0PZgX_Qf2krMYscj"
+],
+[
+"rawda",
+"hikayat",
+"قصص الدمى",
+3,
+7,
+"PLo1UpCCK0hevc8XnK_HDK0NMc18v282n4"
+],
+[
+"mansour",
+"hikayat",
+"مغامرات منصور: حلقات كاملة",
+5,
+12,
+"PLslYrYux8rkhODWKDyBXIG5sz8dQSrKmO"
+],
+[
+"imam",
+"hikayat",
+"مسلسل الإمام البخاري",
+8,
+12,
+"PL9ViWgoe8rhV9qHbKfyBVieVfLW0ofwEo"
 ]
 ],
 "directos": [
 [
-"atfal",
-"أطفال ومواهب",
+"muslim",
+"المسلم الصغير",
+"UCwDCCFD38kJgK2HbDHzZApA",
+"UumalxUm1zk",
+"paradise"
+],
 [
-"https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8",
-"https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
-]
+"toyorv",
+"طيور الجنة",
+"UCHAbNxkU837UAkZ-OPtdUUw",
+"r36ewa81nwI",
+"toyor"
+],
+[
+"mansourv",
+"مغامرات منصور",
+"UCqiIbqnJB0AVTg6Z6QnZNdw",
+"-Ye42cCA4Pg",
+"mansour"
 ],
 [
 "quranq",
@@ -542,9 +692,19 @@
 ]
 ]
 ],
+"n": 1798402775,
 "caras": {
 "toyor": "https://yt3.googleusercontent.com/ytc/AIdro_n6y3BC248Py3H4BvYDN-y6r5T9xqKTr_cksoV9RQFdH_I=s240-c-k-c0x00ffffff-no-rj",
 "baby": "https://yt3.googleusercontent.com/ytc/AIdro_mDBHu_GP40lgCx87ZmatlDH5oprPOb686kLBp1DHZEIw=s240-c-k-c0x00ffffff-no-rj",
+"rawda": "https://yt3.googleusercontent.com/1Z0e9iNTjMvyPggR1FFG5ViQSVhlNq29uEstCpscuRj7TCYIswMqbuFnSSZNW2zSLhhohwCbcuY=s240-c-k-c0x00ffffff-no-rj",
+"mansour": "https://yt3.googleusercontent.com/-x638CkUvGbArblQLElO-CBjUOjL2zukYW5j-w4BT1FAuEy7xpjhpRyog6FxEA7IZaQRncc9pss=s240-c-k-c0x00ffffff-no-rj",
+"wanees": "https://yt3.googleusercontent.com/iJ_7W53UA_epaiqdE4WK88_Cqgp_5z1eVHRpI5vtNhP1rF7y3LB-Sifwef4Zs8IcI7Iwgb4rTQ=s240-c-k-c0x00ffffff-no-rj",
+"hadi": "https://yt3.googleusercontent.com/lgZTNONwbweZavCQFbZFxOQnVGN5deXniqQJxh_FugXRf4fh7_U6sDvZLqe16kn_T68ZHZt9=s240-c-k-c0x00ffffff-no-rj",
+"hassan": "https://yt3.googleusercontent.com/0Gl1dfZO9X47GcQydD-E5Jo1d_yzZott6VFI3ckdHwX1PrjUQY2to4APMTZVEV5XUDs9VW2LEQ=s240-c-k-c0x00ffffff-no-rj",
+"majd": "https://yt3.googleusercontent.com/3AQCNjpjHvwpYCbi9anvsOZZSxa5tUVBR8Yn9J6lNzpaUMpRosCstN7a8R3r2l37dzLybzAs6so=s240-c-k-c0x00ffffff-no-rj",
+"marah": "https://yt3.googleusercontent.com/vIPFGxlJlDbgXP4Z1oFnEgp76ABsgoPmtiz-i3_BGVWb31zHG0cq6SVArwkwBu3VSwmDwudIhXk=s240-c-k-c0x00ffffff-no-rj",
+"mubdi": "https://yt3.googleusercontent.com/kddsA2QSww-6_uzi_ZBopWrC38Tv5SnRt-yU2AAbYkeB7jXLbLAlnAd2dTd0H6mKYKzxr1820g=s240-c-k-c0x00ffffff-no-rj",
+"imam": "https://yt3.googleusercontent.com/ytc/AIdro_ndJ7QC39nZJdjEKxF7TLQ0r-53F7pOM5EFArabHD86ug=s240-c-k-c0x00ffffff-no-rj",
 "baraem": "https://yt3.googleusercontent.com/ytc/AIdro_nMBTLNkH4KXe-_rSxSH-G-x-S07lmkmCjtbca1LvM0ow=s240-c-k-c0x00ffffff-no-rj",
 "jeem": "https://yt3.googleusercontent.com/ytc/AIdro_lZXLWAbWDVS_qgFBvquKp_cQWmD7WSMf8sjIADnqxNEA=s240-c-k-c0x00ffffff-no-rj",
 "zakaria": "https://yt3.googleusercontent.com/ytc/AIdro_m53hyD-iEwEjLfQB5xKyRqmyNPUVvfJV1XI9JLztgpDdc=s240-c-k-c0x00ffffff-no-rj",
