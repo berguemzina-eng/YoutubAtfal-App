@@ -1,0 +1,20 @@
+# Taller: ejecuta tools/taller.sh del proyecto privado y deja lo que haga en la rama «taller». A mano, como el otro.
+name: Taller
+on:
+  workflow_dispatch:
+    inputs:
+      codigo: { description: 'Rama del proyecto privado', required: true, default: main }
+permissions: { contents: write }
+jobs:
+  taller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: berguemzina-eng/YoutubAtfal, ref: "${{ inputs.codigo }}", token: "${{ secrets.ATFAL_READ_KEY }}", persist-credentials: false }
+      - run: mkdir -p s && bash tools/taller.sh 2>&1 | tail -400 | tee s/log.txt
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd s && git init -q -b taller && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm taller
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" taller
