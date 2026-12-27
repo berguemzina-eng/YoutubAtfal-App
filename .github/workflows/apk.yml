@@ -1,0 +1,30 @@
+# El código está en un proyecto privado y se lee con una clave que solo puede leer (secreto ATFAL_READ_KEY).
+# Se pone en marcha solo a mano: lo que proponga otra persona nunca llega a la clave.
+name: APK
+on:
+  workflow_dispatch:
+    inputs:
+      codigo: { description: 'Rama o commit del proyecto privado', required: true, default: main }
+      novedades: { description: 'Qué cambia (la app lo enseña)', required: false, default: '' }
+permissions: { contents: write }
+concurrency: { group: apk }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - env: { CLAVE: "${{ secrets.ATFAL_READ_KEY }}" }
+        run: '[ -n "$CLAVE" ] || { echo "::error::Falta el secreto ATFAL_READ_KEY"; exit 1; }'
+      - uses: actions/checkout@v4
+        with: { repository: berguemzina-eng/YoutubAtfal, ref: "${{ inputs.codigo }}", token: "${{ secrets.ATFAL_READ_KEY }}", persist-credentials: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: "8.7" }
+      - env: { GH_TOKEN: "${{ github.token }}", QUE: "${{ inputs.novedades }}" }
+        run: |
+          N=$((GITHUB_RUN_NUMBER + 10))
+          gradle -q assembleRelease --no-daemon -Pnumero=$N
+          cp app/build/outputs/apk/release/app-release.apk YoutubAtfal.apk
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs YoutubAtfal.apk | grep SHA-256
+          gh release create "v1.$N" YoutubAtfal.apk -R "$GITHUB_REPOSITORY" --latest --title "يوتوب الأطفال 1.$N" --notes "$QUE"
