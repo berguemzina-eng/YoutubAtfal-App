@@ -1,0 +1,520 @@
+{
+"v": 1,
+"canales": {
+"toyor": "طيور الجنة",
+"baby": "طيور بيبي",
+"baraem": "براعم",
+"jeem": "جيم",
+"zakaria": "تعلم مع زكريا",
+"omarhana": "عمر وهنا",
+"adam": "آدم ومشمش",
+"siraj": "سراج",
+"dawood": "داوود",
+"adnan": "عدنان معلم القرآن",
+"osratouna": "أسرتنا",
+"sana": "سنا",
+"paradise": "صوت الجنة",
+"rayhana": "ريحانة",
+"hudhud": "هدهد",
+"rosie": "الدنيا روزي",
+"majid": "ماجد"
+},
+"estantes": [
+[
+"adnan",
+"quran",
+"عدنان يعلمني القرآن",
+3,
+9,
+"PLkCl7h8FSnn24lMR57fimbgiTtuS1qvop"
+],
+[
+"dawood",
+"quran",
+"داوود يعلمني السور",
+4,
+9,
+"PLKhm8Z5pXdOWOOCtznZHhFVIVUD4GK4wf"
+],
+[
+"dawood",
+"quran",
+"جزء عم مع داوود",
+4,
+12,
+"PLKhm8Z5pXdOXO8wm-pQ670wmKnoC5Be5g"
+],
+[
+"zakaria",
+"quran",
+"القرآن مع زكريا",
+3,
+9,
+"PLEaGEZnOHpUNM9jjbOzSv3AWMU9D7UmLF"
+],
+[
+"dawood",
+"quran",
+"نحفظ جزء عم",
+6,
+12,
+"PLKhm8Z5pXdOXjBYqLvu2L2YCghTEPkMJj"
+],
+[
+"dawood",
+"quran",
+"نحفظ جزء تبارك",
+8,
+12,
+"PLKhm8Z5pXdOXR75WBeBFDve5gSR_wfA1o"
+],
+[
+"adnan",
+"din",
+"الأذكار اليومية",
+3,
+10,
+"PLkCl7h8FSnn0TBwwSKQjXHX7gBav_qGP8"
+],
+[
+"adnan",
+"din",
+"أدعية وأذكار مع عدنان",
+4,
+10,
+"PLkCl7h8FSnn3QwU6RzaD1qzjPA7zFyXkj"
+],
+[
+"adnan",
+"din",
+"أتعلم الوضوء والصلاة",
+5,
+12,
+"PLkCl7h8FSnn0NCUg4AUgq_UmquT57liBa"
+],
+[
+"omarhana",
+"din",
+"حلقات عمر وهنا",
+3,
+8,
+"PLIx29vxQ1_Wp6Am2_Qj-buEuf0B4RDnea"
+],
+[
+"omarhana",
+"din",
+"أناشيد عمر وهنا",
+3,
+8,
+"PLIx29vxQ1_WoyPFUYURRjcqoU8I0HAx0s"
+],
+[
+"zakaria",
+"din",
+"الإسلام مع زكريا",
+5,
+12,
+"PLEaGEZnOHpUMC6v_ER7j43IdfMlzM4jC-"
+],
+[
+"siraj",
+"din",
+"قصص الأنبياء مع سراج",
+5,
+12,
+"PLea2wRHny0jX4q36-DklCa0DU9TCRlcDu"
+],
+[
+"siraj",
+"din",
+"أسماء الله الحسنى",
+5,
+12,
+"PLea2wRHny0jXEl-4FeJrHPb9tVJLB3wYX"
+],
+[
+"toyor",
+"din",
+"أدعية المسلم",
+4,
+12,
+"PLSFPRCYhKyLlD9jl1Pd_oEItT3bnWarsx"
+],
+[
+"toyor",
+"din",
+"خير الهدي",
+6,
+12,
+"PLSFPRCYhKyLk8j-AKTA66asuYdL0WHCN1"
+],
+[
+"jeem",
+"din",
+"السيرة: قصص وعبر",
+8,
+12,
+"PLCt1RBF2iwjPwWPtW_FYkizCmrW-YwaT2"
+],
+[
+"jeem",
+"din",
+"سر الدعاء",
+8,
+12,
+"PLCt1RBF2iwjOxC5HAwwv-kpnkGj8LztTb"
+],
+[
+"toyor",
+"anashid",
+"أجمل أناشيد طيور الجنة",
+3,
+12,
+"UULPozAuGJZ5MPoijz8IE_1Gtw"
+],
+[
+"toyor",
+"anashid",
+"جديد طيور الجنة",
+3,
+12,
+"UULFozAuGJZ5MPoijz8IE_1Gtw"
+],
+[
+"baby",
+"anashid",
+"طيور بيبي",
+3,
+6,
+"UULPHAbNxkU837UAkZ-OPtdUUw"
+],
+[
+"rayhana",
+"anashid",
+"أناشيد ريحانة",
+3,
+12,
+"UULPEzDlTbKkx5rqDZJp01qHcQ"
+],
+[
+"hudhud",
+"anashid",
+"أغاني هدهد",
+3,
+9,
+"UULP6IHxUdmpNoFQJkJRA77UpA"
+],
+[
+"paradise",
+"anashid",
+"صوت الجنة",
+3,
+12,
+"PLTisR_eHsplTM6OhVcQAqkZFgsE7C0vXx"
+],
+[
+"paradise",
+"anashid",
+"صوت الجنة بدون إيقاع",
+3,
+12,
+"PLTisR_eHsplS72nkbJ8uThXtCtK7RTrhY"
+],
+[
+"sana",
+"anashid",
+"أناشيد سنا",
+3,
+12,
+"UULPd_RPab_1oM0zsxTuRc_gAg"
+],
+[
+"osratouna",
+"anashid",
+"أغاني أسرتنا",
+3,
+6,
+"UULPWIdqSQekeGmUWlSFeCiEnA"
+],
+[
+"toyor",
+"anashid",
+"طيور الجنة بدون إيقاع",
+3,
+12,
+"PLSFPRCYhKyLmGQsyf1K7dxUBQVlSHopf-"
+],
+[
+"baraem",
+"anashid",
+"هيا نغني مع براعم",
+3,
+7,
+"PLleUJakF5Fc5ZpOPfqkc1KPp7durVj0wW"
+],
+[
+"siraj",
+"anashid",
+"أغاني سراج",
+3,
+8,
+"PLea2wRHny0jXHm47GPrYV4dbzLb8GN4Vo"
+],
+[
+"siraj",
+"taallum",
+"الحروف مع سراج",
+3,
+8,
+"PLea2wRHny0jWbMxTYdeLCCrQTc8abB1tw"
+],
+[
+"zakaria",
+"taallum",
+"الحروف مع زكريا",
+3,
+7,
+"PLEaGEZnOHpUP4SKUKrg3Udghc5zJ_tH0g"
+],
+[
+"zakaria",
+"taallum",
+"القراءة والكتابة",
+5,
+9,
+"PLEaGEZnOHpUOmHSHA0e7XEHKQwBHK6cDh"
+],
+[
+"zakaria",
+"taallum",
+"الأرقام",
+3,
+7,
+"PLEaGEZnOHpUP5UmuuTlQ9fpXHi6c-Qni_"
+],
+[
+"zakaria",
+"taallum",
+"الحيوانات",
+3,
+8,
+"PLEaGEZnOHpUNJsz4C05dRjnaJM0qkmtYj"
+],
+[
+"baraem",
+"taallum",
+"حروف ورسوم",
+3,
+7,
+"PLleUJakF5Fc5JVZIJEN5S2oUYJspv6OiC"
+],
+[
+"baraem",
+"taallum",
+"تعلّم مع براعم",
+3,
+7,
+"PLleUJakF5Fc4iNEQ2z9ppm94v20pi80jI"
+],
+[
+"adam",
+"taallum",
+"الحروف مع آدم ومشمش",
+3,
+6,
+"PLrSBSFHjB6e2r5q5IoqAygK4HNjkQQs2D"
+],
+[
+"adam",
+"taallum",
+"الحيوانات مع آدم ومشمش",
+3,
+6,
+"PLrSBSFHjB6e3DugBV0l4twI933mlfvitA"
+],
+[
+"zakaria",
+"taallum",
+"هيا نرسم",
+4,
+10,
+"PLEaGEZnOHpUOXEOscvmADIgC3L3MGvxby"
+],
+[
+"zakaria",
+"taallum",
+"هل تعلم؟",
+6,
+12,
+"PLEaGEZnOHpUOt5YpZV8fRZYjOWHekEYd_"
+],
+[
+"zakaria",
+"taallum",
+"جدول الضرب مع زكريا",
+7,
+11,
+"PLEaGEZnOHpUPgAhXALGsesepwdzXEmDvY"
+],
+[
+"toyor",
+"taallum",
+"جدول الضرب",
+7,
+11,
+"PLSFPRCYhKyLm2Q4auNnyIXkf1JM1OREUh"
+],
+[
+"toyor",
+"taallum",
+"لا تقل.. قل",
+7,
+12,
+"PLSFPRCYhKyLl9yPIXHenTj4rRotHUoIB1"
+],
+[
+"jeem",
+"taallum",
+"أسرار الحيوانات",
+7,
+12,
+"PLCt1RBF2iwjN11L47SONZ4zGcKf2sXj2w"
+],
+[
+"jeem",
+"taallum",
+"علوم وتجارب",
+8,
+12,
+"PLCt1RBF2iwjMqRxnEIUWEs_VJ52nte6eO"
+],
+[
+"adnan",
+"hikayat",
+"أفلام روضة عدنان",
+3,
+8,
+"PLkCl7h8FSnn3bo6NMBYZcOBf1xofrOz1X"
+],
+[
+"baraem",
+"hikayat",
+"تيلا تولا",
+3,
+7,
+"PLleUJakF5Fc4Ml4Rsfim6XR3qyOHZdy9U"
+],
+[
+"baraem",
+"hikayat",
+"فافا",
+3,
+8,
+"PLleUJakF5Fc5cf_SkapAsji1CcjZC1Lef"
+],
+[
+"rosie",
+"hikayat",
+"الدنيا روزي",
+3,
+7,
+"UULPPRKH76TMHmHjUMeejf8aJQ"
+],
+[
+"siraj",
+"hikayat",
+"سراج: الموسم الثاني",
+4,
+9,
+"PLea2wRHny0jWZd8ZblZrZQUZ5O8LnNHIw"
+],
+[
+"siraj",
+"hikayat",
+"سراج: الموسم الثالث",
+4,
+9,
+"PLea2wRHny0jUTZck9T9HdD167AIbQoEFV"
+],
+[
+"siraj",
+"hikayat",
+"سراج: الموسم الرابع",
+4,
+10,
+"PLea2wRHny0jVARMfgX8AO3ISd_tfNTH4o"
+],
+[
+"adam",
+"hikayat",
+"قصص آدم ومشمش",
+3,
+6,
+"PLrSBSFHjB6e0qbz6xrmQl52WTHoUenWfM"
+],
+[
+"baraem",
+"hikayat",
+"الراوي",
+4,
+8,
+"PLleUJakF5Fc430vdF_7MJ3ZCVR22CYJOk"
+],
+[
+"adnan",
+"hikayat",
+"قصص تربوية",
+4,
+9,
+"PLkCl7h8FSnn3mnF3-Hs2FDzN3wK6B86aT"
+],
+[
+"dawood",
+"hikayat",
+"قصص داوود",
+4,
+9,
+"PLKhm8Z5pXdOWeVW24vPIRcmyWJJI3JOLC"
+],
+[
+"toyor",
+"hikayat",
+"قصص طيور الجنة",
+5,
+12,
+"PLSFPRCYhKyLlj7sJ9pXFVdRpWOuSYnHtu"
+],
+[
+"majid",
+"hikayat",
+"حكايات أمونة",
+6,
+12,
+"PL7m4xK_IC4MXvW9-jR6eRTKlLFEu_5KHW"
+],
+[
+"jeem",
+"hikayat",
+"تيمور",
+7,
+12,
+"PLCt1RBF2iwjNP0qW5Zf37pD0tmu5Ei1iL"
+],
+[
+"jeem",
+"hikayat",
+"الحكواتي",
+7,
+12,
+"PLCt1RBF2iwjP51GJvLOvPX6XrYUBxVpPM"
+],
+[
+"majid",
+"hikayat",
+"أبطال المعرفة",
+8,
+12,
+"PL7m4xK_IC4MVMnpmHD-2ZKw8A5gjGhamS"
+]
+]
+}
