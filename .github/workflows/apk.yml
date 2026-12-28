@@ -25,7 +25,7 @@ jobs:
         with: { gradle-version: "8.7" }
       - run: |
           N=$((GITHUB_RUN_NUMBER + 10)); echo "N=$N" >> "$GITHUB_ENV"
-          set -o pipefail; export QUE='${{ inputs.que }}'; python3 tools/semilla.py ${{ inputs.que == 'datos' && '--paises' || '' }} | tee -a s.txt; echo "::notice::$(tr "\n" " " < s.txt)"; set +o pipefail
+          python3 tools/repetidos.py; set -o pipefail; export QUE='${{ inputs.que }}'; python3 tools/semilla.py ${{ inputs.que == 'datos' && '--paises' || '' }} | tee -a s.txt; echo "::notice::$(tr "\n" " " < s.txt)"; set +o pipefail
           gradle -q assembleRelease --no-daemon -Pnumero=$N 2>&1 | grep -E "error:|\^|warning: \[|FAILED|What went" | sed 's/^/::error::/' | head -30 || true
           cp app/build/outputs/apk/release/app-release.apk YoutubAtfal.apk
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs YoutubAtfal.apk | grep SHA-256
