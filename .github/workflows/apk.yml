@@ -6,7 +6,7 @@ on:
     inputs:
       codigo: { description: 'Rama o commit del proyecto privado', required: true, default: main }
       novedades: { description: 'Qué cambia (la app lo enseña)', required: false, default: '' }
-      que: { description: 'publicar, probar, movil, tele o datos', required: true, default: publicar }
+      que: { description: 'publicar, probar, movil, act, acttv, tele o datos', required: true, default: publicar }
 run-name: "${{ inputs.que }}"
 permissions: { contents: write }
 concurrency: { group: "apk-${{ inputs.que }}" }
@@ -44,6 +44,25 @@ jobs:
           pip install -q websocket-client
           gradle -q assembleDebug --no-daemon -Pnumero=$N 2>&1 | grep -E "error:|FAILED|What went" | sed 's/^/::error::/' | head -30 || true
           cp app/build/outputs/apk/debug/app-debug.apk prueba.apk
+      - name: Actualizacion de una version vieja
+        if: contains('act acttv', inputs.que)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install -q websocket-client
+          gradle -q assembleDebug --no-daemon -Pnumero=1 2>&1 | grep -E "error:|FAILED|What went" | sed 's/^/::error::/' | head -30 || true
+          cp app/build/outputs/apk/debug/app-debug.apk prueba.apk
+      - if: contains('act acttv', inputs.que)
+        env: { QUE: "${{ inputs.que }}" }
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.que == 'acttv' && 29 || 33 }}
+          target: ${{ inputs.que == 'acttv' && 'android-tv' || 'google_apis' }}
+          arch: ${{ inputs.que == 'acttv' && 'x86' || 'x86_64' }}
+          profile: ${{ inputs.que == 'acttv' && 'tv_1080p' || 'pixel_6' }}
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 tools/probar_act.py
       - if: inputs.que == 'movil'
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -75,7 +94,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash tools/probar.sh
-      - if: always() && contains('probar tele movil', inputs.que)
+      - if: always() && contains('probar tele movil act acttv', inputs.que)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p s && cd s && git init -q -b pruebas && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm pruebas
