@@ -31,7 +31,8 @@ jobs:
           N=$((BASE + 1)); echo "N=$N" >> "$GITHUB_ENV"
           echo "::notice::La próxima versión oficial será 1.$N"
           python3 tools/repetidos.py; set -o pipefail; export QUE='${{ inputs.que }}'; python3 tools/semilla.py ${{ inputs.que == 'datos' && '--paises' || '' }} | tee -a s.txt; echo "::notice::$(tr "\n" " " < s.txt)"; set +o pipefail
-          gradle -q assembleRelease --no-daemon -Pnumero=$N 2>&1 | grep -E "error:|\^|warning: \[|FAILED|What went" | sed 's/^/::error::/' | head -30 || true
+          gradle --no-daemon :app:assembleRelease -Pnumero=$N
+          test -s app/build/outputs/apk/release/app-release.apk
           cp app/build/outputs/apk/release/app-release.apk YoutubAtfal.apk
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs YoutubAtfal.apk | grep SHA-256
       - name: Publicar
