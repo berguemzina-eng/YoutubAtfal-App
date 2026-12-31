@@ -26,17 +26,25 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           set -euo pipefail
-          # Calcular la versión mayor entre releases y etiquetas Git; no confiar en "latest".
+          # Calcular la siguiente versión usando todas las releases y etiquetas v1.N.
+          # Se consulta la API de GitHub directamente para no depender de la release marcada como "latest".
           RELEASE_TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
-          GIT_TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name')
-          BASE=$(printf '%s\n%s\n' "$RELEASE_TAGS" "$GIT_TAGS" | sed -nE 's/^v1\.([0-9]+)$/\1/p' | sort -n | tail -1)
-          [[ "$BASE" =~ ^[0-9]+$ ]] || { echo "::error::No se encontraron versiones v1.N en releases o etiquetas"; exit 1; }
+          GIT_TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1." --jq '.[].ref' | sed 's#^refs/tags/##')
+          BASE=$(printf '%s\n%s\n' "$RELEASE_TAGS" "$GIT_TAGS" |
+            sed -nE 's/^v1\.([0-9]+)$/\1/p' | sort -n | tail -1)
+          if [[ ! "$BASE" =~ ^[0-9]+$ ]]; then
+            echo "::error::No se pudo encontrar la versión oficial más alta (v1.N)."
+            exit 1
+          fi
           N=$((BASE + 1))
-          if gh release view "v1.$N" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "::error::La versión v1.$N ya existe; no se sobrescribirá"; exit 1
+          TAG="v1.$N"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1 ||
+             gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::La versión $TAG ya existe. No se sobrescribirá."
+            exit 1
           fi
           echo "N=$N" >> "$GITHUB_ENV"
-          echo "::notice::La versión más alta existente es 1.$BASE; la próxima será 1.$N"
+          echo "::notice::Última versión encontrada: v1.$BASE. Se compilará y publicará: $TAG"
           python3 tools/repetidos.py; set -o pipefail; export QUE='${{ inputs.que }}'; python3 tools/semilla.py ${{ inputs.que == 'datos' && '--paises' || '' }} | tee -a s.txt; echo "::notice::$(tr "\n" " " < s.txt)"; set +o pipefail
           gradle --no-daemon :app:assembleRelease -Pnumero=$N
           test -s app/build/outputs/apk/release/app-release.apk
@@ -46,9 +54,17 @@ jobs:
         if: inputs.que == 'publicar'
         env: { GH_TOKEN: "${{ github.token }}", QUE: "${{ inputs.novedades }}" }
         run: |
+          set -euo pipefail
+          git clone -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" pub
+          cp canales.json pub/
+          cd pub
+          git add canales.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=atfal -c user.email=atfal@localhost commit -qm "القنوات"
+            git push -q
+          fi
+          cd ..
           gh release create "v1.$N" YoutubAtfal.apk -R "$GITHUB_REPOSITORY" --latest --title "يوتوب الأطفال 1.$N" --notes "$QUE"
-          git clone -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" pub && cp canales.json pub/ && cd pub && git add canales.json
-          git diff --cached --quiet || { git -c user.name=atfal -c user.email=atfal@localhost commit -qm "القنوات" && git push -q; }
       - name: Telefono virtual
         if: inputs.que == 'movil'
         run: |
