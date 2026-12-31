@@ -19,7 +19,6 @@ run-name: "Publicar APK desde ${{ inputs.codigo }}"
 permissions:
   contents: write
 
-# Impide dos publicaciones a la vez: evita que ambas calculen la misma versión.
 concurrency:
   group: publicar-youtubatfal-apk
   cancel-in-progress: false
@@ -65,11 +64,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-
-          # Consultar todas las releases y etiquetas v1.N; no usar la etiqueta "latest".
           RELEASE_TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
           GIT_TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1." --jq '.[].ref' | sed 's#^refs/tags/##')
-
           BASE=$(printf '%s\n%s\n' "$RELEASE_TAGS" "$GIT_TAGS" |
             sed -nE 's/^v1\.([0-9]+)$/\1/p' |
             sort -n |
@@ -82,8 +78,6 @@ jobs:
 
           N=$((BASE + 1))
           TAG="v1.$N"
-
-          # No permitir reutilizar una etiqueta o publicación existente.
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
              gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
             echo "::error::La versión $TAG ya existe. Se cancela para no sobrescribirla."
@@ -97,15 +91,14 @@ jobs:
       - name: Comprobar recursos del proyecto
         run: |
           set -euo pipefail
-          for archivo in canales.json firma/atfal.p12 tools/repetidos.py; do
+          for archivo in firma/atfal.p12 tools/repetidos.py; do
             if [[ ! -f "$archivo" ]]; then
               echo "::error::Falta el archivo necesario: $archivo"
               exit 1
             fi
           done
 
-          # Esta revisión detecta nombres JavaScript repetidos. Es informativa:
-          # no debe impedir generar una actualización oficial si encuentra avisos.
+          # Revisión informativa: los avisos no bloquean la publicación.
           if ! python3 tools/repetidos.py; then
             echo "::warning::La revisión de nombres repetidos ha encontrado coincidencias; se continúa con la compilación."
           fi
@@ -116,7 +109,6 @@ jobs:
         run: |
           set -euo pipefail
           gradle --no-daemon :app:assembleRelease -Pnumero="$N"
-
           APK="app/build/outputs/apk/release/app-release.apk"
           if [[ ! -s "$APK" ]]; then
             echo "::error::No se ha generado el APK release."
@@ -129,31 +121,16 @@ jobs:
             echo "::error::No se encontró apksigner."
             exit 1
           fi
-
           "$APKSIGNER" verify --verbose --print-certs YoutubAtfal.apk
           sha256sum YoutubAtfal.apk
 
-      - name: Sincronizar canales y publicar
+      - name: Publicar APK oficial
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
           QUE: ${{ inputs.novedades }}
         run: |
           set -euo pipefail
-
-          # Sincronizar canales antes de crear la release, para no dejar una
-          # publicación oficial incompleta si falla el envío de canales.json.
-          git clone -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" publicacion
-          cp canales.json publicacion/canales.json
-          cd publicacion
-          git add canales.json
-          if ! git diff --cached --quiet; then
-            git -c user.name=atfal -c user.email=atfal@localhost commit -m "Actualizar canales"
-            git push
-          fi
-          cd ..
-
-          # La release se crea al final, cuando el APK y los canales están listos.
           gh release create "$TAG" YoutubAtfal.apk \
             -R "$GITHUB_REPOSITORY" \
             --latest \
