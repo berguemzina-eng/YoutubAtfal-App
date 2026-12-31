@@ -23,8 +23,13 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v3
         with: { gradle-version: "8.7" }
-      - run: |
-          N=$((GITHUB_RUN_NUMBER + 10)); echo "N=$N" >> "$GITHUB_ENV"
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ULTIMA=$(gh release view --json tagName --jq '.tagName' -R "$GITHUB_REPOSITORY")
+          BASE=${ULTIMA#v1.}
+          [[ "$BASE" =~ ^[0-9]+$ ]] || { echo "::error::No se pudo determinar la última versión oficial"; exit 1; }
+          N=$((BASE + 1)); echo "N=$N" >> "$GITHUB_ENV"
+          echo "::notice::La próxima versión oficial será 1.$N"
           python3 tools/repetidos.py; set -o pipefail; export QUE='${{ inputs.que }}'; python3 tools/semilla.py ${{ inputs.que == 'datos' && '--paises' || '' }} | tee -a s.txt; echo "::notice::$(tr "\n" " " < s.txt)"; set +o pipefail
           gradle -q assembleRelease --no-daemon -Pnumero=$N 2>&1 | grep -E "error:|\^|warning: \[|FAILED|What went" | sed 's/^/::error::/' | head -30 || true
           cp app/build/outputs/apk/release/app-release.apk YoutubAtfal.apk
