@@ -11,7 +11,7 @@ on:
       novedades:
         description: "Notas de esta versión"
         required: false
-        default: ""
+        default: "Diseño profesional móvil y Android TV; panel parental renovado; racha y metas de aprendizaje; mejoras del PIN y copias de seguridad."
         type: string
 
 run-name: "Publicar APK desde ${{ inputs.codigo }}"
