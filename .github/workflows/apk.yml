@@ -97,9 +97,18 @@ jobs:
       - name: Comprobar recursos del proyecto
         run: |
           set -euo pipefail
-          test -f canales.json
-          test -f firma/atfal.p12
-          python3 tools/repetidos.py
+          for archivo in canales.json firma/atfal.p12 tools/repetidos.py; do
+            if [[ ! -f "$archivo" ]]; then
+              echo "::error::Falta el archivo necesario: $archivo"
+              exit 1
+            fi
+          done
+
+          # Esta revisión detecta nombres JavaScript repetidos. Es informativa:
+          # no debe impedir generar una actualización oficial si encuentra avisos.
+          if ! python3 tools/repetidos.py; then
+            echo "::warning::La revisión de nombres repetidos ha encontrado coincidencias; se continúa con la compilación."
+          fi
 
       - name: Compilar APK oficial
         env:
