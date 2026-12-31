@@ -1,130 +1,162 @@
-# El código está en un proyecto privado y se lee con una clave que solo puede leer (secreto ATFAL_READ_KEY).
-# Se pone en marcha solo a mano: lo que proponga otra persona nunca llega a la clave.
-name: APK
+name: Publicar APK oficial
+
 on:
   workflow_dispatch:
     inputs:
-      codigo: { description: 'Rama o commit del proyecto privado', required: true, default: main }
-      novedades: { description: 'Qué cambia (la app lo enseña)', required: false, default: '' }
-      que: { description: 'publicar, probar, movil, act, acttv, tele o datos', required: true, default: publicar }
-run-name: "${{ inputs.que }}"
-permissions: { contents: write }
-concurrency: { group: "apk-${{ inputs.que }}" }
+      codigo:
+        description: "Rama o commit del proyecto YoutubAtfal"
+        required: true
+        default: main
+        type: string
+      novedades:
+        description: "Notas de esta versión"
+        required: false
+        default: ""
+        type: string
+
+run-name: "Publicar APK desde ${{ inputs.codigo }}"
+
+permissions:
+  contents: write
+
+# Impide dos publicaciones a la vez: evita que ambas calculen la misma versión.
+concurrency:
+  group: publicar-youtubatfal-apk
+  cancel-in-progress: false
+
 jobs:
-  apk:
+  publicar:
+    name: Compilar y publicar APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
-      - env: { CLAVE: "${{ secrets.ATFAL_READ_KEY }}" }
-        run: '[ -n "$CLAVE" ] || { echo "::error::Falta el secreto ATFAL_READ_KEY"; exit 1; }'
-      - uses: actions/checkout@v4
-        with: { repository: berguemzina-eng/YoutubAtfal, ref: "${{ inputs.codigo }}", token: "${{ secrets.ATFAL_READ_KEY }}", persist-credentials: false }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - uses: gradle/actions/setup-gradle@v3
-        with: { gradle-version: "8.7" }
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Comprobar acceso al repositorio principal
+        env:
+          CLAVE: ${{ secrets.ATFAL_READ_KEY }}
         run: |
           set -euo pipefail
-          # Calcular la siguiente versión usando todas las releases y etiquetas v1.N.
-          # Se consulta la API de GitHub directamente para no depender de la release marcada como "latest".
+          if [[ -z "${CLAVE:-}" ]]; then
+            echo "::error::Falta el secreto ATFAL_READ_KEY."
+            exit 1
+          fi
+
+      - name: Descargar código de la aplicación
+        uses: actions/checkout@v4
+        with:
+          repository: berguemzina-eng/YoutubAtfal
+          ref: ${{ inputs.codigo }}
+          token: ${{ secrets.ATFAL_READ_KEY }}
+          persist-credentials: false
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.7"
+
+      - name: Calcular la siguiente versión
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          # Consultar todas las releases y etiquetas v1.N; no usar la etiqueta "latest".
           RELEASE_TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
           GIT_TAGS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1." --jq '.[].ref' | sed 's#^refs/tags/##')
+
           BASE=$(printf '%s\n%s\n' "$RELEASE_TAGS" "$GIT_TAGS" |
-            sed -nE 's/^v1\.([0-9]+)$/\1/p' | sort -n | tail -1)
+            sed -nE 's/^v1\.([0-9]+)$/\1/p' |
+            sort -n |
+            tail -1)
+
           if [[ ! "$BASE" =~ ^[0-9]+$ ]]; then
-            echo "::error::No se pudo encontrar la versión oficial más alta (v1.N)."
+            echo "::error::No se encontraron versiones oficiales v1.N."
             exit 1
           fi
+
           N=$((BASE + 1))
           TAG="v1.$N"
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1 ||
-             gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "::error::La versión $TAG ya existe. No se sobrescribirá."
+
+          # No permitir reutilizar una etiqueta o publicación existente.
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+             gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "::error::La versión $TAG ya existe. Se cancela para no sobrescribirla."
             exit 1
           fi
-          echo "N=$N" >> "$GITHUB_ENV"
-          echo "::notice::Última versión encontrada: v1.$BASE. Se compilará y publicará: $TAG"
-          python3 tools/repetidos.py; set -o pipefail; export QUE='${{ inputs.que }}'; python3 tools/semilla.py ${{ inputs.que == 'datos' && '--paises' || '' }} | tee -a s.txt; echo "::notice::$(tr "\n" " " < s.txt)"; set +o pipefail
-          gradle --no-daemon :app:assembleRelease -Pnumero=$N
-          test -s app/build/outputs/apk/release/app-release.apk
-          cp app/build/outputs/apk/release/app-release.apk YoutubAtfal.apk
-          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs YoutubAtfal.apk | grep SHA-256
-      - name: Publicar
-        if: inputs.que == 'publicar'
-        env: { GH_TOKEN: "${{ github.token }}", QUE: "${{ inputs.novedades }}" }
+
+          echo "numero=$N" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "::notice::Última versión: v1.$BASE. Se preparará: $TAG"
+
+      - name: Comprobar recursos del proyecto
         run: |
           set -euo pipefail
-          git clone -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" pub
-          cp canales.json pub/
-          cd pub
+          test -f canales.json
+          test -f firma/atfal.p12
+          python3 tools/repetidos.py
+
+      - name: Compilar APK oficial
+        env:
+          N: ${{ steps.version.outputs.numero }}
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :app:assembleRelease -Pnumero="$N"
+
+          APK="app/build/outputs/apk/release/app-release.apk"
+          if [[ ! -s "$APK" ]]; then
+            echo "::error::No se ha generado el APK release."
+            exit 1
+          fi
+
+          cp "$APK" YoutubAtfal.apk
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          if [[ -z "$APKSIGNER" ]]; then
+            echo "::error::No se encontró apksigner."
+            exit 1
+          fi
+
+          "$APKSIGNER" verify --verbose --print-certs YoutubAtfal.apk
+          sha256sum YoutubAtfal.apk
+
+      - name: Sincronizar canales y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          QUE: ${{ inputs.novedades }}
+        run: |
+          set -euo pipefail
+
+          # Sincronizar canales antes de crear la release, para no dejar una
+          # publicación oficial incompleta si falla el envío de canales.json.
+          git clone -q --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" publicacion
+          cp canales.json publicacion/canales.json
+          cd publicacion
           git add canales.json
           if ! git diff --cached --quiet; then
-            git -c user.name=atfal -c user.email=atfal@localhost commit -qm "القنوات"
-            git push -q
+            git -c user.name=atfal -c user.email=atfal@localhost commit -m "Actualizar canales"
+            git push
           fi
           cd ..
-          gh release create "v1.$N" YoutubAtfal.apk -R "$GITHUB_REPOSITORY" --latest --title "يوتوب الأطفال 1.$N" --notes "$QUE"
-      - name: Telefono virtual
-        if: inputs.que == 'movil'
+
+          # La release se crea al final, cuando el APK y los canales están listos.
+          gh release create "$TAG" YoutubAtfal.apk \
+            -R "$GITHUB_REPOSITORY" \
+            --latest \
+            --title "يوتوب الأطفال ${TAG#v}" \
+            --notes "$QUE"
+
+      - name: Resumen de publicación
+        if: success()
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          pip install -q websocket-client
-          gradle -q assembleDebug --no-daemon -Pnumero=$N 2>&1 | grep -E "error:|FAILED|What went" | sed 's/^/::error::/' | head -30 || true
-          cp app/build/outputs/apk/debug/app-debug.apk prueba.apk
-      - name: Actualizacion de una version vieja
-        if: contains('act acttv', inputs.que)
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          pip install -q websocket-client
-          gradle -q assembleDebug --no-daemon -Pnumero=1 2>&1 | grep -E "error:|FAILED|What went" | sed 's/^/::error::/' | head -30 || true
-          cp app/build/outputs/apk/debug/app-debug.apk prueba.apk
-      - if: contains('act acttv', inputs.que)
-        env: { QUE: "${{ inputs.que }}" }
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ inputs.que == 'acttv' && 29 || 33 }}
-          target: ${{ inputs.que == 'acttv' && 'android-tv' || 'google_apis' }}
-          arch: ${{ inputs.que == 'acttv' && 'x86' || 'x86_64' }}
-          profile: ${{ inputs.que == 'acttv' && 'tv_1080p' || 'pixel_6' }}
-          disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 tools/probar_act.py
-      - if: inputs.que == 'movil'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 33
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 tools/probar_movil.py
-      - name: Tele virtual
-        if: contains('probar tele', inputs.que)
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          curl -fsSL -o antes.apk "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/YoutubAtfal.apk"
-          if [ '${{ inputs.que }}' = tele ]; then
-            git clone -q --depth 1 -b tarjeta-viva https://github.com/berguemzina-eng/TeleAlDia tele && cd tele
-            gradle -q testDebugUnitTest assembleRelease --no-daemon -Pnumero=9000 -Prepo=berguemzina-eng/TeleAlDia 2>&1 | grep -E "error:|\^|FAILED|What went|Test.*>" | sed 's/^/::error::/' | head -30 || true
-            cp app/build/outputs/apk/release/app-release.apk ../tele.apk && cd .. && cp tools/probar_tele.sh tools/probar.sh
-          fi
-      - if: contains('probar tele', inputs.que)
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 29
-          target: android-tv
-          arch: x86
-          profile: tv_1080p
-          disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash tools/probar.sh
-      - if: always() && contains('probar tele movil act acttv', inputs.que)
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          mkdir -p s && cd s && git init -q -b pruebas && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm pruebas
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" pruebas
+          echo "## Publicación completada" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Versión: $TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo "- APK: YoutubAtfal.apk" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Descarga: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/YoutubAtfal.apk" >> "$GITHUB_STEP_SUMMARY"
