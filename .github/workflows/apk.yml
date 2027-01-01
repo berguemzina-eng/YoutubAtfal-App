@@ -11,7 +11,7 @@ on:
       novedades:
         description: "Notas de esta versión"
         required: false
-        default: "Corrección del botón Atrás para salir desde la portada; optimización de miniaturas locales; academia organizada; juegos educativos y navegación corregida."
+        default: "Mejora del reproductor: guardado del progreso cada 10 segundos y al salir o pasar a segundo plano; corrección del botón Atrás y optimización de miniaturas."
         type: string
   push:
     branches: [main]
