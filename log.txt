@@ -1,0 +1,8 @@
+ACTUALIZADA
+    versionName=1.142
+    versionName=83.0.4103.101
+Status: ok
+TotalTime: 1781
+proceso: 4919
+tren: Total frames rendered: 65 Janky frames: 65 (100.00%) 50th percentile: 113ms 90th percentile: 200ms 
+tren 3D: Total frames rendered: 36 Janky frames: 36 (100.00%) 50th percentile: 113ms 90th percentile: 150ms 
