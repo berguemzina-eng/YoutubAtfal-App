@@ -11,7 +11,7 @@ on:
       novedades:
         description: "Notas de esta versión"
         required: false
-        default: "Mejora del reproductor: guardado del progreso cada 10 segundos y al salir o pasar a segundo plano; corrección del botón Atrás y optimización de miniaturas."
+        default: "Mejora de rendimiento en Android TV: carga priorizada de miniaturas y menor trabajo de red en las tarjetas laterales."
         type: string
   push:
     branches: [main]
@@ -131,7 +131,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
-          QUE: ${{ github.event.inputs.novedades || 'Academia organizada; corrección de accesos a الحروف والحساب والمسابقات; ألعاب تعليمية; إنجازاتي وسلسلة التعلم; limpieza de secciones duplicadas.' }}
+          QUE: ${{ github.event.inputs.novedades || 'Mejora de rendimiento en Android TV: miniatura seleccionada prioritaria y carga diferida de tarjetas laterales; se conservan navegación y funciones existentes.' }}
         run: |
           set -euo pipefail
           gh release create "$TAG" YoutubAtfal.apk \
