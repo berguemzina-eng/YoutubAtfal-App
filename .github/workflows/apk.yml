@@ -11,7 +11,7 @@ on:
       novedades:
         description: "Notas de esta versión"
         required: false
-        default: "Academia organizada; corrección de accesos a الحروف والحساب والمسابقات; ألعاب تعليمية; إنجازاتي وسلسلة التعلم; limpieza de secciones duplicadas."
+        default: "Corrección del botón Atrás para salir desde la portada; optimización de miniaturas locales; academia organizada; juegos educativos y navegación corregida."
         type: string
   push:
     branches: [main]
