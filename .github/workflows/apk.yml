@@ -11,7 +11,7 @@ on:
       novedades:
         description: "Notas de esta versión"
         required: false
-        default: "Academia organizada; corrección de accesos a الحروف والحساب والمسابقات; ألعاب تعليمية; إنجازاتي وسلسلة التعلم; limpieza de secciones duplicadas."
+        default: "Mejora de rendimiento: miniaturas de vídeos locales guardadas en memoria para acelerar la navegación; academia organizada; corrección de accesos educativos y limpieza de secciones duplicadas."
         type: string
   push:
     branches: [main]
@@ -132,7 +132,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
-          QUE: ${{ github.event.inputs.novedades || 'Academia organizada; corrección de accesos a الحروف والحساب والمسابقات; ألعاب تعليمية; إنجازاتي وسلسلة التعلم; limpieza de secciones duplicadas.' }}
+          QUE: ${{ github.event.inputs.novedades || 'Mejora de rendimiento: miniaturas de vídeos locales guardadas en memoria para acelerar la navegación; academia organizada; corrección de accesos educativos y limpieza de secciones duplicadas.' }}
         run: |
           set -euo pipefail
           gh release create "$TAG" YoutubAtfal.apk \
