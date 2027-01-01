@@ -88,16 +88,35 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "::notice::Última versión: v1.$BASE. Se preparará: $TAG"
 
-      - name: Comprobar recursos del proyecto
+      - name: Preparar firma segura desde GitHub Secrets
+        env:
+          KEYSTORE_B64: ${{ secrets.ATFAL_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ATFAL_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ATFAL_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ATFAL_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          for archivo in firma/atfal.p12 tools/repetidos.py; do
-            if [[ ! -f "$archivo" ]]; then
-              echo "::error::Falta el archivo necesario: $archivo"
+          for nombre in KEYSTORE_B64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!nombre:-}" ]]; then
+              echo "::error::Falta configurar uno de los secretos de firma requeridos en este repositorio."
               exit 1
             fi
           done
+          mkdir -p firma
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > firma/atfal.p12
+          test -s firma/atfal.p12
+          echo "ATFAL_KEYSTORE_FILE=$GITHUB_WORKSPACE/firma/atfal.p12" >> "$GITHUB_ENV"
+          echo "ATFAL_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "ATFAL_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "ATFAL_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
 
+      - name: Comprobar recursos del proyecto
+        run: |
+          set -euo pipefail
+          if [[ ! -f tools/repetidos.py ]]; then
+            echo "::error::Falta el archivo necesario: tools/repetidos.py"
+            exit 1
+          fi
           # Revisión informativa: los avisos no bloquean la publicación.
           if ! python3 tools/repetidos.py; then
             echo "::warning::La revisión de nombres repetidos ha encontrado coincidencias; se continúa con la compilación."
