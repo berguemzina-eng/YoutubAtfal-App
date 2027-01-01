@@ -1,0 +1,22 @@
+# Graba la voz «المعلمة» por partes y va dejando lo hecho en las ramas «maestra-N». A mano.
+name: Maestra
+on:
+  workflow_dispatch:
+    inputs:
+      cuantas: { description: 'Frases por parte (vacío: todas)', required: false, default: '' }
+permissions: { contents: write }
+jobs:
+  graba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy: { fail-fast: false, matrix: { parte: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
+    env: { PARTE: "${{ matrix.parte }}", PARTES: 20, CUANTAS: "${{ inputs.cuantas }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: berguemzina-eng/YoutubAtfal, ref: main, token: "${{ secrets.ATFAL_READ_KEY }}", persist-credentials: false }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p s/voz
+          sube() { rm -rf /tmp/g; mkdir -p /tmp/g/voz; cp s/voz/[0-9a-z]*.ogg /tmp/g/voz/ 2>/dev/null; rm -f /tmp/g/voz/p_*; grep -v '%|' s/log.txt | tail -300 > /tmp/g/log.txt; (cd /tmp/g && git init -q -b maestra-$PARTE && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm maestra && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" maestra-$PARTE) || true; }
+          env -u GH_TOKEN bash tools/maestra.sh > s/log.txt 2>&1 & PID=$!
+          n=0; while kill -0 $PID 2>/dev/null; do sleep 20; n=$((n+1)); [ $((n%18)) = 0 ] && sube; done; sube; tail -5 s/log.txt
