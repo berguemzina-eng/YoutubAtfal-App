@@ -1,0 +1,15 @@
+# Cada viernes de madrugada: quita de la app los vídeos borrados o cerrados, sin publicar otra versión.
+name: Revisa
+on:
+  schedule: [{ cron: '17 3 * * 5' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  revisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 revisa.py
+          git diff --quiet canales.json || { git -c user.name=atfal -c user.email=atfal@localhost commit -qam "Vídeos revisados" && git push -q; }
