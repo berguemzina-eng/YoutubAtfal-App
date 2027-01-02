@@ -18,6 +18,6 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p s/voz
-          sube() { rm -rf /tmp/g; mkdir -p /tmp/g/voz; cp s/voz/[0-9a-z]*.ogg /tmp/g/voz/ 2>/dev/null; rm -f /tmp/g/voz/p_*; grep -v '%|' s/log.txt | tail -300 > /tmp/g/log.txt; (cd /tmp/g && git init -q -b $RAMA-$PARTE && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm maestra && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" $RAMA-$PARTE) || true; }
+          sube() { rm -rf /tmp/g; mkdir -p /tmp/g/voz; cp s/voz/[0-9a-z]*.ogg /tmp/g/voz/ 2>/dev/null || true; rm -f /tmp/g/voz/p_*; grep -v '%|' s/log.txt | tail -300 > /tmp/g/log.txt || true; (cd /tmp/g && git init -q -b $RAMA-$PARTE && git add . && git -c user.name=atfal -c user.email=atfal@localhost commit -qm maestra && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" $RAMA-$PARTE) || true; }
           env -u GH_TOKEN bash tools/maestra.sh > s/log.txt 2>&1 & PID=$!
-          n=0; while kill -0 $PID 2>/dev/null; do sleep 20; n=$((n+1)); [ $((n%18)) = 0 ] && sube; done; sube; tail -5 s/log.txt
+          n=0; while kill -0 $PID 2>/dev/null; do sleep 20; n=$((n+1)); if [ $((n%12)) = 0 ]; then sube || true; fi; done; sube || true; tail -5 s/log.txt
