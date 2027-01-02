@@ -20,6 +20,8 @@ def sigue(v):
             time.sleep(1+i*3)
         except Exception: time.sleep(1+i*2)
     return v,0
+# Prueba de que el repaso ve de verdad: un vídeo inventado tiene que salir como malo.
+control=sigue('AAAAAAAAAAA')[1]; print('::notice::control',control); assert control in (400,401,403,404)
 with ThreadPoolExecutor(4) as x: ids=list(dict.fromkeys(v for l in x.map(lista,[e[5] for e in d['estantes']]) for v in l))+viejos
 ids=list(dict.fromkeys(ids))
 with ThreadPoolExecutor(12) as x: r=dict(x.map(sigue,ids))
