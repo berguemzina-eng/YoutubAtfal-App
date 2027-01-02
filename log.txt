@@ -1,0 +1,22 @@
+## 1 por grabar
+voxcpm_model_path: /home/runner/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd, zipenhancer_model_path: None, enable_denoiser: False
+/tmp/v/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Loading AudioVAE from pytorch: /home/runner/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd/audiovae.pth
+Running on device: cpu, dtype: bfloat16
+Loading model from safetensors: /home/runner/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd/model.safetensors
+Warning: torch.compile disabled - VoxCPMModel can only be optimized on CUDA device
+Loaded VoxCPM2Model
+Warm up VoxCPMModel...
+tiempo 49 8 0.4
+tiempo 29 8 0.3
+tiempo 24 8 0.3
+tiempo 34 8 0.4
+tiempo 30 8 0.4
+tiempo 31 8 0.3
+tiempo 30 8 0.3
+tiempo 32 8 0.4
+tiempo 35 8 0.4
+## repasada | 0.88 | 1i1fpsd5qtv | قُرْصُ الشَّمْسِ |  قرس الشمس
+## dudosa | 0.88 | 1i1fpsd5qtv | قُرْصُ الشَّمْسِ |  قرس الشمس
+## fin 1 dudosas
